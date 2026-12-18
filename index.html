@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Real Estate vs Stocks - Which Makes More Money? (The Real Math)</title>
+<style>
+:root{--bg:#f7f5f0;--card:#fff;--ink:#1d2433;--muted:#5d6577;--line:#e4e0d6;--accent:#0f7b5f;--accent-soft:#e3f3ee;--mark:#fff1a8}
+[data-theme=dark]{--bg:#12151c;--card:#1a1f29;--ink:#e7e9ee;--muted:#9aa3b5;--line:#2a3140;--accent:#4fd1a5;--accent-soft:#1d3a33;--mark:#5c4f12}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Georgia,serif;transition:background .2s,color .2s}
+#progress{position:fixed;top:0;left:0;height:3px;background:var(--accent);width:0;z-index:20}
+header{padding:56px 24px 28px;max-width:1180px;margin:0 auto}
+.kicker{font:600 13px/1 system-ui,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.15;margin:12px 0 16px;letter-spacing:-.01em}
+.meta{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:14px system-ui,sans-serif;color:var(--muted)}
+.tag{background:var(--accent-soft);color:var(--accent);padding:3px 10px;border-radius:999px;font-weight:600}
+.meta a{color:var(--accent)}
+.toolbar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toolbar .in{max-width:1180px;margin:0 auto;padding:10px 24px;display:flex;gap:10px;align-items:center}
+.toolbar input{flex:1;font:15px system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+.toolbar button{font:600 14px system-ui,sans-serif;padding:9px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}
+#count{font:13px system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 24px 80px;display:grid;grid-template-columns:260px 1fr;gap:40px}
+nav{position:sticky;top:76px;align-self:start;max-height:calc(100vh - 100px);overflow:auto;font:14px/1.4 system-ui,sans-serif}
+nav h4{margin:0 0 10px;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+nav a{display:block;padding:6px 10px;border-left:2px solid var(--line);color:var(--muted);text-decoration:none}
+nav a.active,nav a:hover{border-color:var(--accent);color:var(--ink);background:var(--accent-soft)}
+article{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:8px 40px 32px;min-width:0}
+article h2{font-size:24px;margin:36px 0 12px;padding-top:8px;scroll-margin-top:80px}
+article h2 a{font-size:12px;font-family:system-ui,sans-serif;font-weight:500}
+article ul{padding-left:0;list-style:none}
+article li{position:relative;padding:10px 0 10px 26px;border-bottom:1px dashed var(--line)}
+article li:last-child{border-bottom:0}
+article li::before{content:"";position:absolute;left:6px;top:20px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+article a{color:var(--accent);text-decoration:none}
+article a:hover{text-decoration:underline}
+article li a{font:12px system-ui,sans-serif;background:var(--accent-soft);padding:1px 7px;border-radius:6px;white-space:nowrap}
+mark{background:var(--mark);color:inherit;border-radius:3px}
+.hide{display:none!important}
+#top{position:fixed;right:20px;bottom:20px;width:44px;height:44px;border-radius:50%;border:0;background:var(--accent);color:#fff;font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .2s}
+#top.show{opacity:1;pointer-events:auto}
+footer{text-align:center;font:13px system-ui,sans-serif;color:var(--muted);padding:0 24px 40px}
+@media (max-width:860px){.wrap{grid-template-columns:1fr}nav{position:static;max-height:none}article{padding:4px 20px 24px}}
+@media print{.toolbar,nav,#top,#progress{display:none}.wrap{display:block}article{border:0}}
+</style>
+</head>
+<body>
+<div id="progress"></div>
+<header>
+  <div class="kicker">Money notes · No. 43</div>
+  <h1>Real Estate vs Stocks - Which Makes More Money? (The Real Math)</h1>
+  <div class="meta"><span class="tag">Business/Real Estate</span><span>Summary notes</span><a id="srclink" href="https://www.youtube.com/watch?v=bbP8Mr_MThk" target="_blank" rel="noopener">Watch the source video ↗</a></div>
+</header>
+<div class="toolbar"><div class="in">
+  <input id="q" type="search" placeholder="Search these notes…" aria-label="Search notes">
+  <span id="count"></span>
+  <button id="theme" type="button" aria-label="Toggle dark mode">◐</button>
+</div></div>
+<div class="wrap">
+  <nav id="toc"><h4>Contents</h4></nav>
+  <article id="content">
+<h2>Comparison of Wealth-Building Strategies <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=0s">(00:00:00)</a></h2>
+<ul>
+<li>Two 28-year-olds, Ethan and Lucas, each earn $65,000 annually and have saved $50,000 to invest <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=7s">(00:00:07)</a>.</li>
+<li>Ethan chooses to invest in real estate, valuing the tangibility of property, while Lucas prefers a passive approach through a total stock Index fund <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=25s">(00:00:25)</a>.</li>
+</ul>
+<h2>Initial Investment Approaches <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=55s">(00:00:55)</a></h2>
+<ul>
+<li>Ethan uses his $50,000 as a 20% down payment on a $250,000 rental property with a 30-year Mortgage at 7% interest <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=55s">(00:00:55)</a>.</li>
+<li>After securing a tenant at $1,800 per month, Ethan calculates a monthly surplus of $470 after his $1,330 mortgage payment <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=80s">(00:01:20)</a>.</li>
+<li>Lucas invests his $50,000 into an index fund and sets up an automatic monthly contribution of $200, requiring no further active management <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=104s">(00:01:44)</a>.</li>
+</ul>
+<h2>Early Investment Experiences <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=144s">(00:02:24)</a></h2>
+<ul>
+<li>During the first three years, Ethan feels successful as he collects rent and builds Equity (finance), while Lucas experiences quiet, often invisible growth in his brokerage account <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=144s">(00:02:24)</a>.</li>
+<li>Although Ethan collects $64,800 in rent over three years, his actual profit is significantly reduced by property taxes, insurance, maintenance, and Vacancy rate periods <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=229s">(00:03:49)</a>.</li>
+<li>By the end of three years, Ethan has kept only a few thousand dollars in actual profit, while Lucas’s portfolio has grown to approximately $76,000, assuming a 10% annual market return <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=282s">(00:04:42)</a>.</li>
+</ul>
+<h2>Leverage and Property Expenses <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=327s">(00:05:27)</a></h2>
+<ul>
+<li>Real estate allows Ethan to control a $250,000 asset with $50,000, leading to equity growth of $80,000 to $85,000 after three years due to appreciation and Mortgage principal reduction <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=327s">(00:05:27)</a>.</li>
+<li>Rental property ownership involves inevitable costs, including vacancy periods, turnover expenses like cleaning and painting, and ongoing maintenance <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=372s">(00:06:12)</a>.</li>
+<li>Experienced investors typically budget 1% to 2% of a property's value annually for maintenance, and major repairs like roof or furnace replacements can eliminate months of rental profit <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=417s">(00:06:57)</a>.</li>
+</ul>
+<h2>Mid-Term Performance and Compounding <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=509s">(00:08:29)</a></h2>
+<ul>
+<li>By year five, Ethan’s cash-on-cash return is approximately 3% to 5%, as rising taxes and maintenance costs offset rent increases <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=509s">(00:08:29)</a>.</li>
+<li>By year seven, Lucas’s portfolio reaches $120,000, and his investments begin generating more growth than his annual contributions due to the effects of Compound interest <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=549s">(00:09:09)</a>.</li>
+<li>Ethan’s wealth accumulation relies on Leverage (finance) and active management, whereas Lucas’s strategy depends on time and consistent, passive contributions <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=580s">(00:09:40)</a>.</li>
+</ul>
+<h2>The ten-year comparison <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=596s">(00:09:56)</a></h2>
+<ul>
+<li>After 10 years, a rental property investment results in an estimated $165,000 to $200,000 in Equity (finance), though this is offset by approximately $30,000 in maintenance, taxes, and other ownership costs <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=596s">(00:09:56)</a>.</li>
+<li>A stock portfolio starting with $50,000 and consistent monthly contributions grows to approximately $170,000 to $180,000 over the same period, with the majority of gains driven by market growth rather than personal contributions <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=636s">(00:10:36)</a>.</li>
+<li>While total wealth levels are similar by year 10, the rental investment involves significant debt, Market risk, and active management, whereas the stock portfolio offers liquidity and passive growth <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=660s">(00:11:00)</a>.</li>
+</ul>
+<h2>Twenty-year outlook <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=704s">(00:11:44)</a></h2>
+<ul>
+<li>By year 20, the rental property reaches an estimated value of $500,000 with $385,000 in equity and $120,000 in net Cash flow, though outcomes vary significantly based on market conditions and management <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=704s">(00:11:44)</a>.</li>
+<li>The stock portfolio, assuming a 10% annual return, grows to approximately $518,000, with over $420,000 of that total resulting from Compound interest rather than the $98,000 in personal contributions <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=754s">(00:12:34)</a>.</li>
+</ul>
+<h2>Reflecting on the journeys <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=796s">(00:13:16)</a></h2>
+<ul>
+<li>After 20 years, the total wealth generated by both paths is nearly identical, with the rental property totaling approximately $505,000 and the stock portfolio totaling approximately $518,000 <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=796s">(00:13:16)</a>.</li>
+<li>Each strategy carries distinct risks: real estate requires active time and concentration, while stocks are subject to psychological stress from Market risk, such as the 40% decline in 2008 or the 30% drop in 2020 <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=810s">(00:13:30)</a>.</li>
+<li>Stock portfolios generally provide lower monthly income through dividends compared to the cash flow potential of rental properties <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=859s">(00:14:19)</a>.</li>
+</ul>
+<h2>Choosing the right path <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=876s">(00:14:36)</a></h2>
+<ul>
+<li>Real estate utilizes Leverage (finance) to control larger assets, which magnifies gains when property values rise, a mechanism not available in standard stock market investing <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=876s">(00:14:36)</a>.</li>
+<li>The effectiveness of an investment strategy depends on an individual's goals, temperament, and willingness to account for all associated costs, risks, and time commitments <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk&amp;t=897s">(00:14:57)</a>.</li>
+</ul>
+<h2>Sources</h2>
+<ul>
+<li><a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v=bbP8Mr_MThk">website</a></li>
+</ul>
+  </article>
+</div>
+<footer>Summary notes of the linked video, kept for personal study. Not financial advice.</footer>
+<button id="top" aria-label="Back to top">↑</button>
+<script>
+(function(){
+  var root=document.documentElement, art=document.getElementById('content');
+  var saved=localStorage.getItem('money-theme');
+  if(saved)root.dataset.theme=saved;else if(matchMedia('(prefers-color-scheme: dark)').matches)root.dataset.theme='dark';
+  document.getElementById('theme').onclick=function(){root.dataset.theme=root.dataset.theme==='dark'?'light':'dark';localStorage.setItem('money-theme',root.dataset.theme)};
+  var src=document.getElementById('srclink');if(!src.getAttribute('href'))src.remove();
+  // Drop the trailing "Sources" heading block from the article body into the header link
+  var hs=[].slice.call(art.querySelectorAll('h2')), toc=document.getElementById('toc');
+  hs.forEach(function(h,i){
+    h.id='s'+(i+1);
+    var label=h.cloneNode(true);[].forEach.call(label.querySelectorAll('a'),function(a){a.remove()});
+    var a=document.createElement('a');a.href='#'+h.id;a.textContent=label.textContent.trim();toc.appendChild(a);
+  });
+  if(hs.length<2)toc.classList.add('hide');
+  if(hs.length<2)document.querySelector('.wrap').style.gridTemplateColumns='1fr';
+  var links=[].slice.call(toc.querySelectorAll('a'));
+  var items=[].slice.call(art.querySelectorAll('li'));
+  items.forEach(function(li){li.dataset.html=li.innerHTML});
+  var q=document.getElementById('q'),count=document.getElementById('count');
+  function esc(s){return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')}
+  q.oninput=function(){
+    var v=q.value.trim(),n=0,re=v?new RegExp('('+esc(v)+')','gi'):null;
+    items.forEach(function(li){
+      li.innerHTML=li.dataset.html;
+      if(!re){li.classList.remove('hide');return}
+      var hit=li.textContent.toLowerCase().indexOf(v.toLowerCase())>-1;
+      li.classList.toggle('hide',!hit);
+      if(hit){n++;var w=document.createTreeWalker(li,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())if(!w.currentNode.parentNode.closest('a'))nodes.push(w.currentNode);
+        nodes.forEach(function(t){if(!re.test(t.nodeValue))return;re.lastIndex=0;var s=document.createElement('span');s.innerHTML=t.nodeValue.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(re,'<mark>$1</mark>');t.replaceWith(s)})}
+    });
+    hs.forEach(function(h){var el=h.nextElementSibling,any=false;while(el&&el.tagName!=='H2'){if(el.tagName==='UL'&&el.querySelector('li:not(.hide)'))any=true;if(el.tagName!=='UL'&&el.tagName!=='H2')any=any||!re;el=el.nextElementSibling}h.classList.toggle('hide',!!re&&!any)});
+    count.textContent=re?n+' match'+(n===1?'':'es'):'';
+  };
+  var bar=document.getElementById('progress'),top=document.getElementById('top');
+  top.onclick=function(){scrollTo(0,0)};
+  function onScroll(){
+    var h=document.body.scrollHeight-innerHeight;bar.style.width=(h>0?scrollY/h*100:0)+'%';
+    top.classList.toggle('show',scrollY>600);
+    var cur=null;hs.forEach(function(x){if(x.getBoundingClientRect().top<120)cur=x.id});
+    links.forEach(function(a){a.classList.toggle('active',a.getAttribute('href')==='#'+cur)});
+  }
+  addEventListener('scroll',onScroll,{passive:true});onScroll();
+})();
+</script>
+</body>
+</html>
